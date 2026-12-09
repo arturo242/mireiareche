@@ -28,7 +28,8 @@ export default async function Projects() {
   ];
   for (const sub of projectsSubdir) {
     try {
-      const files = await readdir(path.join(imagesDir, 'projects', sub.dir));
+      const files = (await readdir(path.join(imagesDir, 'projects', sub.dir)))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
       imagePaths.push({
         src: '/images/projects/' + sub.dir + '/' + files[0],
         secondSrc: files[1] ? '/images/projects/' + sub.dir + '/' + files[1] : null,

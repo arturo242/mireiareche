@@ -17,7 +17,7 @@ export default async function handler(req, res) {
         const images = files
             .filter(file => imageExtensions.includes(path.extname(file).toLowerCase()))
             .map(file => `/images/projects/${id}/${file}`)
-            .sort();
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
         res.status(200).json({ images });
     } catch (error) {
