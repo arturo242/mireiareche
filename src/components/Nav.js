@@ -23,9 +23,9 @@ export default function Nav() {
           <li>
             <Link href="/">MIREIA</Link>
           </li>
-          <li>
+          {/* <li>
             <Link href="/errres">ERRRES</Link>
-          </li>
+          </li> */}
           <li>
             <Link href="/projects">PROJECTS</Link>
           </li>
